@@ -4,14 +4,14 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .smarttomcat/
-upload/
-idea/
+.upload/
+.idea/
 
 ### STS ###
 .apt_generated
 .classpath
 .factorypath
-.project
+.projects
 .settings
 .springBeans
 .sts4-cache
