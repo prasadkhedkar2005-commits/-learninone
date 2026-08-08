@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnInOne - Online Learning Platform</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+        }
+
+        .header {
+            background: #0d6efd;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 50px auto;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .welcome h2 {
+            color: #333;
+        }
+
+        .cards {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 280px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #0d6efd;
+        }
+
+        .card p {
+            color: #555;
+            min-height: 45px;
+        }
+
+        .btn {
+            display: block;
+            margin: 15px 0;
+            padding: 12px;
+            text-decoration: none;
+            background: #0d6efd;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: #0b5ed7;
+        }
+
+        .teacher {
+            background: #198754;
+        }
+
+        .teacher:hover {
+            background: #157347;
+        }
+
+        .admin {
+            background: #6f42c1;
+        }
+
+        .admin:hover {
+            background: #59359a;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1>Welcome to LearnInOne</h1>
+
+    <p>Online Learning Platform</p>
+
+</div>
+
+
+<div class="container">
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h2>Choose Your Role</h2>
+
+        <p>Login or Register to continue</p>
+
+    </div>
+
+
+    <!-- CARDS -->
+
+    <div class="cards">
+
+
+        <!-- STUDENT -->
+
+        <div class="card">
+
+            <h2>Student</h2>
+
+            <p>
+                Access learning materials and notes.
+            </p>
+
+            <a class="btn"
+               th:href="@{/login}">
+                Student Login
+            </a>
+
+            <a class="btn"
+               th:href="@{/register}">
+                Student Register
+            </a>
+
+        </div>
+
+
+        <!-- TEACHER -->
+
+        <div class="card">
+
+            <h2>Teacher</h2>
+
+            <p>
+                Upload and manage learning notes.
+            </p>
+
+            <a class="btn teacher"
+               th:href="@{/teacher/login}">
+                Teacher Login
+            </a>
+
+            <a class="btn teacher"
+               th:href="@{/teacher/register}">
+                Teacher Register
+            </a>
+
+        </div>
+
+
+        <!-- ADMIN -->
+
+        <div class="card">
+
+            <h2>Admin</h2>
+
+            <p>
+                Manage students, teachers and learning materials.
+            </p>
+
+            <a class="btn admin"
+               th:href="@{/admin/login}">
+                Admin Login
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

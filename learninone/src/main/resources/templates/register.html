@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+            min-height: 100vh;
+
+            background: linear-gradient(135deg, #667eea, #764ba2);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px 15px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 450px;
+
+            background: white;
+
+            padding: 35px 40px;
+
+            border-radius: 16px;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.20);
+        }
+
+        .register-card h1 {
+            text-align: center;
+
+            color: #333;
+
+            font-size: 28px;
+
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+
+            color: #777;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+
+            color: #333;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            margin-bottom: 7px;
+        }
+
+        .form-group input {
+            width: 100%;
+
+            padding: 12px 14px;
+
+            border: 1px solid #d5d5d5;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+        }
+
+        .form-group input::placeholder {
+            color: #aaa;
+        }
+
+        .register-btn {
+            width: 100%;
+
+            padding: 13px;
+
+            margin-top: 5px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: linear-gradient(135deg, #667eea, #764ba2);
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+        }
+
+        .error-message {
+            background: #ffe6e6;
+
+            color: #d63031;
+
+            padding: 10px;
+
+            border-radius: 7px;
+
+            text-align: center;
+
+            font-size: 14px;
+
+            margin-bottom: 18px;
+        }
+
+        .success-message {
+            background: #e6fff0;
+
+            color: #168a45;
+
+            padding: 10px;
+
+            border-radius: 7px;
+
+            text-align: center;
+
+            font-size: 14px;
+
+            margin-bottom: 18px;
+        }
+
+        .login-link {
+            text-align: center;
+
+            margin-top: 22px;
+
+            color: #666;
+
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #667eea;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            margin-left: 5px;
+        }
+
+        .login-link a:hover {
+            color: #764ba2;
+
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+
+            .register-card {
+                padding: 30px 20px;
+            }
+
+            .register-card h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<div class="register-card">
+
+    <h1>Create Account</h1>
+
+    <p class="subtitle">
+        Register as a Student
+    </p>
+
+
+    <!-- Error Message -->
+
+    <div
+            class="error-message"
+            th:if="${error}"
+            th:text="${error}">
+    </div>
+
+
+    <!-- Success Message -->
+
+    <div
+            class="success-message"
+            th:if="${success}"
+            th:text="${success}">
+    </div>
+
+
+    <!-- Registration Form -->
+
+    <form
+            th:action="@{/register}"
+            th:object="${student}"
+            method="post">
+
+
+        <!-- Name -->
+
+        <div class="form-group">
+
+            <label for="name">
+                Name
+            </label>
+
+            <input
+                    type="text"
+                    id="name"
+                    th:field="*{name}"
+                    placeholder="Enter your name"
+                    required>
+
+        </div>
+
+
+        <!-- Email -->
+
+        <div class="form-group">
+
+            <label for="email">
+                Email
+            </label>
+
+            <input
+                    type="email"
+                    id="email"
+                    th:field="*{email}"
+                    placeholder="Enter your email"
+                    required>
+
+        </div>
+
+
+        <!-- Password -->
+
+        <div class="form-group">
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                    type="password"
+                    id="password"
+                    th:field="*{password}"
+                    placeholder="Enter your password"
+                    required>
+
+        </div>
+
+
+        <!-- Course -->
+
+        <div class="form-group">
+
+            <label for="course">
+                Course
+            </label>
+
+            <input
+                    type="text"
+                    id="course"
+                    th:field="*{course}"
+                    placeholder="Enter your course">
+
+        </div>
+
+
+        <!-- Division -->
+
+        <div class="form-group">
+
+            <label for="division">
+                Division
+            </label>
+
+            <input
+                    type="text"
+                    id="division"
+                    th:field="*{division}"
+                    placeholder="Enter your division">
+
+        </div>
+
+
+        <!-- Register Button -->
+
+        <button
+                type="submit"
+                class="register-btn">
+
+            Register
+
+        </button>
+
+    </form>
+
+
+    <!-- Login Link -->
+
+    <div class="login-link">
+
+        Already have an account?
+
+        <a href="/login">
+            Login Here
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
+```

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Feedback List - LearnInOne</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+        }
+
+        .container {
+            width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0d6efd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #0d6efd;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .empty {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>LearnInOne - Feedback</h1>
+
+    <table th:if="${feedbackList != null and !feedbackList.isEmpty()}">
+
+        <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Feedback</th>
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each="feedback : ${feedbackList}">
+
+            <td th:text="${feedback.id}"></td>
+
+            <td th:text="${feedback.name}"></td>
+
+            <td th:text="${feedback.email}"></td>
+
+            <td th:text="${feedback.message}"></td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <p class="empty"
+       th:if="${feedbackList == null or feedbackList.isEmpty()}">
+
+        No feedback available.
+
+    </p>
+
+    <a class="back"
+       th:href="@{/teacher/dashboard}">
+        Back to Teacher Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>

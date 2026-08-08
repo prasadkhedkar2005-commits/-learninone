@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Admin Dashboard - LearnInOne</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+        }
+
+        .container {
+            width: 700px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        a {
+            display: block;
+            margin: 15px;
+            padding: 12px;
+            background: #0d6efd;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <h3>Welcome Admin</h3>
+
+    <a th:href="@{/admin/students}">
+        Manage Students
+    </a>
+
+    <a th:href="@{/admin/teachers}">
+        Manage Teachers
+    </a>
+
+    <a th:href="@{/admin/notes}">
+        Manage Notes
+    </a>
+
+    <a th:href="@{/admin/feedback}">
+        Manage Feedback
+    </a>
+
+    <a th:href="@{/}">
+        Logout
+    </a>
+
+</div>
+
+</body>
+
+</html>

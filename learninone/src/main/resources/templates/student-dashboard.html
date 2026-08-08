@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            color: #0d6efd;
+        }
+
+        h3 {
+            color: #333;
+        }
+
+        hr {
+            margin: 25px 0;
+        }
+
+        a {
+            display: block;
+            width: 250px;
+            margin: 15px auto;
+            text-decoration: none;
+            background: #0d6efd;
+            color: white;
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+        a:hover {
+            background: #084298;
+        }
+
+        .logout {
+            background: #dc3545;
+        }
+
+        .logout:hover {
+            background: #bb2d3b;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Dashboard</h1>
+
+    <!-- Student Name -->
+    <h3 th:text="'Welcome ' + ${studentName}">
+        Welcome Student
+    </h3>
+
+    <hr>
+
+    <!-- View Notes -->
+    <a th:href="@{/student/notes}">
+        View Notes
+    </a>
+
+    <!-- Feedback -->
+    <a th:href="@{/student/feedback}">
+        Feedback
+    </a>
+
+    <!-- Logout -->
+    <a class="logout" th:href="@{/}">
+        Logout
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Manage Notes - LearnInOne</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+        }
+
+        .container {
+            width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0d6efd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .download {
+            background: #198754;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .delete {
+            background: #dc3545;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            background: #0d6efd;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .empty {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Manage Notes</h1>
+
+
+    <table th:if="${notesList != null and !notesList.isEmpty()}">
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Title</th>
+            <th>Subject</th>
+            <th>File Name</th>
+            <th>Download</th>
+            <th>Delete</th>
+
+        </tr>
+
+        </thead>
+
+
+        <tbody>
+
+        <tr th:each="note : ${notesList}">
+
+            <td th:text="${note.id}"></td>
+
+            <td th:text="${note.title}"></td>
+
+            <td th:text="${note.subject}"></td>
+
+            <td th:text="${note.fileName}"></td>
+
+            <td>
+
+                <a class="download"
+                   th:href="@{/teacher/download/{fileName}(fileName=${note.fileName})}">
+
+                    Download
+
+                </a>
+
+            </td>
+
+            <td>
+
+                <a class="delete"
+                   th:href="@{/admin/note/delete/{id}(id=${note.id})}"
+                   onclick="return confirm('Are you sure you want to delete this note?');">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+
+    <p class="empty"
+       th:if="${notesList == null or notesList.isEmpty()}">
+
+        No notes available.
+
+    </p>
+
+
+    <a class="back"
+       th:href="@{/admin/dashboard}">
+
+        Back to Admin Dashboard
+
+    </a>
+
+</div>
+
+</body>
+
+</html>
