@@ -129,31 +129,70 @@ public class StudentController {
 
     // ================= STUDENT DOWNLOAD =================
 
+    // ================= STUDENT DOWNLOAD / VIEW =================
+
     @GetMapping("/student/download/{fileName:.+}")
     public ResponseEntity<Resource> downloadFile(
             @PathVariable String fileName) throws Exception {
 
-        String uploadDir = System.getProperty("user.dir") + "/uploads";
+        String uploadDir =
+                System.getProperty("user.dir")
+                        + "/uploads";
 
-        Path filePath = Paths.get(uploadDir).resolve(fileName).normalize();
+        Path filePath =
+                Paths.get(uploadDir)
+                        .resolve(fileName)
+                        .normalize();
 
-        Resource resource = new UrlResource(filePath.toUri());
+        Resource resource =
+                new UrlResource(filePath.toUri());
 
-        if (!resource.exists()) {
-            System.out.println("FILE NOT FOUND: " + filePath);
+        if (!resource.exists() || !resource.isReadable()) {
+
+            System.out.println(
+                    "FILE NOT FOUND: " + filePath
+            );
+
             return ResponseEntity.notFound().build();
         }
 
-        System.out.println("FILE FOUND: " + filePath);
+        System.out.println(
+                "FILE FOUND: " + filePath
+        );
+
+        String contentType;
+
+        String lowerFileName =
+                fileName.toLowerCase();
+
+        if (lowerFileName.endsWith(".pdf")) {
+
+            contentType = "application/pdf";
+
+        } else if (lowerFileName.endsWith(".jpg")
+                || lowerFileName.endsWith(".jpeg")) {
+
+            contentType = "image/jpeg";
+
+        } else if (lowerFileName.endsWith(".png")) {
+
+            contentType = "image/png";
+
+        } else {
+
+            contentType = "application/octet-stream";
+        }
 
         return ResponseEntity.ok()
                 .header(
-                        HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=\"" + resource.getFilename() + "\""
+                        HttpHeaders.CONTENT_TYPE,
+                        contentType
                 )
                 .header(
-                        HttpHeaders.CONTENT_TYPE,
-                        "application/octet-stream"
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        "inline; filename=\""
+                                + resource.getFilename()
+                                + "\""
                 )
                 .body(resource);
     }

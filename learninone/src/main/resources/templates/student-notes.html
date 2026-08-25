@@ -8,8 +8,9 @@
     <style>
 
         body {
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             background: #f5f5f5;
+            margin: 0;
         }
 
         .container {
@@ -18,17 +19,33 @@
             background: white;
             padding: 25px;
             border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
         h1 {
             text-align: center;
+            color: #333;
         }
 
         .note {
             border: 1px solid #ddd;
-            padding: 15px;
-            margin: 15px 0;
+            padding: 20px;
+            margin: 20px 0;
             border-radius: 8px;
+            background: #fafafa;
+        }
+
+        .note h3 {
+            color: #0d6efd;
+        }
+
+        .note-image {
+            max-width: 100%;
+            max-height: 500px;
+            display: block;
+            margin: 15px auto;
+            border-radius: 8px;
+            border: 1px solid #ddd;
         }
 
         .download {
@@ -38,6 +55,17 @@
             padding: 10px 15px;
             text-decoration: none;
             border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .open {
+            display: inline-block;
+            background: #6f42c1;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
         }
 
         .back {
@@ -47,6 +75,11 @@
             padding: 10px 15px;
             text-decoration: none;
             border-radius: 5px;
+        }
+
+        .no-notes {
+            text-align: center;
+            color: #777;
         }
 
     </style>
@@ -59,13 +92,17 @@
 
     <h1>Available Notes</h1>
 
+    <!-- No Notes -->
     <div th:if="${#lists.isEmpty(notesList)}">
 
-        <p>No notes available.</p>
+        <p class="no-notes">
+            No notes available.
+        </p>
 
     </div>
 
 
+    <!-- Notes List -->
     <div th:each="note : ${notesList}"
          class="note">
 
@@ -74,27 +111,67 @@
         </h3>
 
         <p>
-            Subject:
+            <strong>Subject:</strong>
+
             <span th:text="${note.subject}">
                 Subject
             </span>
         </p>
 
         <p>
-            File:
+            <strong>File:</strong>
+
             <span th:text="${note.fileName}">
                 File
             </span>
         </p>
 
 
-        <a th:href="@{/student/download/{fileName}(fileName=${note.fileName})}">
+        <!-- IMAGE PREVIEW -->
+
+        <div th:if="${#strings.endsWith(#strings.toLowerCase(note.fileName), '.jpg')
+                    or #strings.endsWith(#strings.toLowerCase(note.fileName), '.jpeg')
+                    or #strings.endsWith(#strings.toLowerCase(note.fileName), '.png')}">
+
+            <img class="note-image"
+                 th:src="@{/student/download/{fileName}(fileName=${note.fileName})}"
+                 th:alt="${note.title}">
+
+        </div>
+
+
+        <!-- PDF -->
+
+        <div th:if="${#strings.endsWith(#strings.toLowerCase(note.fileName), '.pdf')}">
+
+            <a class="open"
+               target="_blank"
+               th:href="@{/student/download/{fileName}(fileName=${note.fileName})}">
+
+                Open PDF
+
+            </a>
+
+        </div>
+
+
+        <!-- DOWNLOAD -->
+
+        <br>
+
+        <a class="download"
+           th:href="@{/student/download/{fileName}(fileName=${note.fileName})}">
+
             Download Notes
+
         </a>
+
     </div>
 
 
     <br>
+
+    <!-- BACK -->
 
     <a class="back"
        th:href="@{/student/dashboard}">

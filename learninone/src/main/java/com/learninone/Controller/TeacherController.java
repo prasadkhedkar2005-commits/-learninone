@@ -154,9 +154,40 @@ public class TeacherController {
     public String uploadNotes(
             @RequestParam("title") String title,
             @RequestParam("subject") String subject,
-            @RequestParam("file") MultipartFile file)
-            throws IOException {
+            @RequestParam("file") MultipartFile file,
+            Model model) throws IOException {
 
+        // Check file empty
+        if (file.isEmpty()) {
+            model.addAttribute("error", "Please select a file!");
+            return "upload-notes";
+        }
+
+        // Get original filename
+        String fileName = file.getOriginalFilename();
+
+        if (fileName == null) {
+            model.addAttribute("error", "Invalid file!");
+            return "upload-notes";
+        }
+
+        // Check allowed file types
+        String lowerFileName = fileName.toLowerCase();
+
+        if (!(lowerFileName.endsWith(".pdf")
+                || lowerFileName.endsWith(".jpg")
+                || lowerFileName.endsWith(".jpeg")
+                || lowerFileName.endsWith(".png"))) {
+
+            model.addAttribute(
+                    "error",
+                    "Only PDF, JPG, JPEG and PNG files are allowed!"
+            );
+
+            return "upload-notes";
+        }
+
+        // Upload directory
         String uploadDir =
                 System.getProperty("user.dir")
                         + File.separator
@@ -168,14 +199,12 @@ public class TeacherController {
             dir.mkdirs();
         }
 
-        String fileName =
-                file.getOriginalFilename();
-
-        File destination =
-                new File(dir, fileName);
+        // Save file
+        File destination = new File(dir, fileName);
 
         file.transferTo(destination);
 
+        // Save details in database
         Notes notes = new Notes();
 
         notes.setTitle(title);
